@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="calculator.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="calc">
+      <main>
+        <ul class="tape" id="tape" aria-label="Last sums"></ul>
+        <div class="body">
+          <h1>Calculator</h1>
+          <div class="display">
+            <span class="pending" id="pending"></span>
+            <output id="display">0</output>
+          </div>
+          <div id="keys">
+            <div class="row">
+              <button type="button" data-key="clear" class="tool wide">Clear</button>
+              <button type="button" data-key="backspace" class="tool" aria-label="Backspace"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-7-8zM13 8l7 6M20 8l-7 6"></path></svg></button>
+              <button type="button" data-key="/" class="tool" aria-label="Divide">÷</button>
+            </div>
+            <div class="row">
+              <button type="button" data-key="7">7</button>
+              <button type="button" data-key="8">8</button>
+              <button type="button" data-key="9">9</button>
+              <button type="button" data-key="*" class="tool" aria-label="Multiply">×</button>
+            </div>
+            <div class="row">
+              <button type="button" data-key="4">4</button>
+              <button type="button" data-key="5">5</button>
+              <button type="button" data-key="6">6</button>
+              <button type="button" data-key="-" class="tool" aria-label="Subtract">−</button>
+            </div>
+            <div class="row">
+              <button type="button" data-key="1">1</button>
+              <button type="button" data-key="2">2</button>
+              <button type="button" data-key="3">3</button>
+              <button type="button" data-key="+" class="tool" aria-label="Add">+</button>
+            </div>
+            <div class="row">
+              <button type="button" data-key="0" class="wide">0</button>
+              <button type="button" data-key="." aria-label="Decimal point">.</button>
+              <button type="button" data-key="=" class="equals" aria-label="Equals">=</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
