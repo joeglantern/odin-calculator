@@ -4,25 +4,25 @@ const KEYBOARD = { Enter: "=", Escape: "clear", Delete: "clear", Backspace: "bac
 
 const display = document.querySelector("#display");
 const pending = document.querySelector("#pending");
+const notice = document.querySelector("#notice");
 const tape = document.querySelector("#tape");
 const keys = document.querySelector("#keys");
 const pointKey = keys.querySelector('[data-key="."]');
-
-const withMinus = (number) => String(number).replaceAll("-", "−");
 
 let state = calculator.emptyState();
 
 function printSum(before, after) {
   const line = document.createElement("li");
-  line.textContent = [before.first, SIGNS[before.operator], Number(before.entry), "=", after.first].map(withMinus).join(" ");
+  line.textContent = [calculator.format(before.first), SIGNS[before.operator], calculator.format(Number(before.entry)), "=", calculator.format(after.first)].join(" ");
   tape.append(line);
   while (tape.children.length > TAPE_LINES) tape.firstElementChild.remove();
 }
 
 function show() {
-  display.textContent = withMinus(state.display);
-  display.classList.toggle("long", state.display.length > 12);
-  pending.textContent = state.operator ? `${withMinus(state.first)} ${SIGNS[state.operator]}` : "";
+  display.textContent = state.display;
+  display.style.setProperty("--characters", state.display.length);
+  notice.textContent = state.notice;
+  pending.textContent = state.operator ? `${calculator.format(state.first)} ${SIGNS[state.operator]}` : "";
   pointKey.disabled = state.entry.includes(".");
 }
 
