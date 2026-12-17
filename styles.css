@@ -23,3 +23,6 @@ body { margin: 0; }
 .calc button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .calc button svg { display: block; width: 28px; height: 22px; margin: 0 auto; }
 @media (max-height: 600px) { .calc .tape { height: 100px; } .calc .display { height: 84px; margin-bottom: 10px; padding-top: 4px; padding-bottom: 4px; } .calc .row { margin-top: 8px; } .calc .body { padding: 14px 20px 18px; } }
+
+/* Less motion: a pressed key darkens and loses its lip, but doesn't sink. */
+@media (prefers-reduced-motion: reduce) { .calc button { transition: none; } .calc button:active, .calc button.down { transform: none; filter: brightness(0.88); } }
